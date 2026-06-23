@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>encore-mena.com — SEO & UX Audit 2026</title>
+<style>
+:root{
+  --red:#e8161b;--dark:#09090b;--surface:#111113;--card:#17171a;
+  --border:#222226;--border2:#2e2e33;--text:#e2e2e6;--muted:#72727a;
+  --yellow:#f5c518;--green:#22c55e;--orange:#f97316;--blue:#60a5fa;
+  --accent:#e8161b;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--text);font:15px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+img{max-width:100%;display:block}
+
+/* ── LANG ── */
+body.lang-en .ru{display:none}
+body.lang-ru .en{display:none}
+span.en,span.ru{display:inline}
+div.en,div.ru,p.en,p.ru,li.en,li.ru,h1.en,h1.ru,h2.en,h2.ru,h3.en,h3.ru{display:block}
+
+/* ── TOP NAV ── */
+#top-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:#09090bdd;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;height:52px;gap:8px;
+}
+.nav-logo{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--text);text-decoration:none;white-space:nowrap;flex-shrink:0}
+.nav-logo span{color:var(--red)}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.top-nav-link{
+  background:none;border:none;cursor:pointer;
+  font-size:12px;font-weight:500;color:var(--muted);
+  padding:6px 12px;border-radius:6px;white-space:nowrap;
+  transition:color .15s,background .15s;line-height:1;
+}
+.top-nav-link:hover{color:var(--text);background:#ffffff0a}
+.top-nav-link.active{color:var(--text);background:#ffffff10}
+.lang-group{display:flex;gap:4px;flex-shrink:0}
+.lang-btn{
+  background:none;border:1px solid var(--border2);
+  cursor:pointer;font-size:11px;font-weight:700;color:var(--muted);
+  padding:4px 10px;border-radius:5px;letter-spacing:.06em;
+  transition:all .15s;
+}
+.lang-btn.active{background:var(--red);color:#fff;border-color:var(--red)}
+.lang-btn:hover:not(.active){color:var(--text);border-color:var(--border2)}
+
+/* ── HERO ── */
+#top{
+  min-height:100vh;background:var(--dark);padding:120px 80px 88px;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 80% 20%,#e8161b14,transparent 65%)}
+.hero-eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+.hero-score{
+  position:absolute;top:88px;right:80px;
+  width:124px;height:124px;border-radius:50%;
+  border:2px solid #e8161b44;background:#e8161b08;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.hero-score .sn{font-size:40px;font-weight:900;color:var(--red);line-height:1}
+.hero-score .sl{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.hero-h1{font-size:clamp(34px,5vw,72px);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-bottom:22px}
+.hero-h1 em{font-style:normal;color:var(--red)}
+.hero-sub{font-size:16px;color:var(--muted);max-width:560px;line-height:1.75;margin-bottom:52px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:52px}
+.hpill{padding:7px 16px;border-radius:40px;font-size:12px;font-weight:600;border:1px solid}
+.hpill-r{border-color:#e8161b44;color:var(--red);background:#e8161b0d}
+.hpill-m{border-color:var(--border2);color:var(--muted)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:48px;border-top:1px solid var(--border);padding-top:28px}
+.hm-item label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.hm-item span{font-size:15px;font-weight:700}
+
+/* ── SECTIONS ── */
+.section{padding:88px 0;max-width:1100px;margin:0 auto;padding-left:48px;padding-right:48px}
+.section.fade-in{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.section.fade-in.visible{opacity:1;transform:none}
+.s-eye{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.s-title{font-size:clamp(24px,3vw,38px);font-weight:900;letter-spacing:-.025em;margin-bottom:10px;line-height:1.1}
+.s-desc{font-size:15px;color:var(--muted);max-width:600px;line-height:1.75;margin-bottom:40px}
+hr.div{border:none;border-top:1px solid var(--border);margin:0 48px}
+
+/* ── STAT CARDS ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;position:relative;overflow:hidden}
+.stat::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.cr::after{background:var(--red)}.wa::after{background:var(--orange)}.in::after{background:var(--yellow)}.ok::after{background:var(--green)}
+.stag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:12px}
+.cr .stag{background:#e8161b16;color:var(--red)}.wa .stag{background:#f9731616;color:var(--orange)}
+.in .stag{background:#f5c51816;color:var(--yellow)}.ok .stag{background:#22c55e16;color:var(--green)}
+.sbig{font-size:38px;font-weight:900;line-height:1;margin-bottom:10px}
+.cr .sbig{color:var(--red)}.wa .sbig{color:var(--orange)}.in .sbig{color:var(--yellow)}.ok .sbig{color:var(--green)}
+.sinfo{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ── GOOD/BAD GRID ── */
+.gbg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.gbc{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.gbc.good{border-color:#22c55e2a}.gbc.bad{border-color:#e8161b2a}
+.gbh{padding:14px 18px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--border)}
+.gbh.good{background:#22c55e08}.gbh.bad{background:#e8161b08}
+.gbl{font-size:12px;font-weight:700;letter-spacing:.04em}
+.gbc.good .gbl{color:var(--green)}.gbc.bad .gbl{color:var(--red)}
+.gbi{width:100%;background:#000;border-bottom:1px solid var(--border)}
+.gbi img{width:100%;height:240px;object-fit:cover;object-position:top}
+.gbb{padding:16px 18px}
+.pts{list-style:none;margin-top:8px}
+.pts li{font-size:13px;color:var(--muted);padding:5px 0;border-bottom:1px solid var(--border);display:flex;gap:8px;line-height:1.5}
+.pts li:last-child{border-bottom:none}
+.ic{flex-shrink:0;font-style:normal}
+
+/* ── SEO TABLE ── */
+.twrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;overflow-x:auto;margin-bottom:36px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:13px 15px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:13px 15px;border-bottom:1px solid var(--border);vertical-align:middle;line-height:1.4}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#ffffff03}
+.c{color:var(--green)}.x{color:var(--red)}.w{color:var(--orange)}
+.cb{color:var(--red);font-size:12px}.co{color:var(--green);font-size:12px}.cw{color:var(--orange);font-size:12px}
+
+/* ── CODE COMPARE ── */
+.ccomp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.cblk{border-radius:10px;overflow:hidden;font-size:12px;line-height:1.7}
+.cbh{padding:10px 15px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.cblk.before .cbh{background:#e8161b14;color:var(--red)}
+.cblk.after .cbh{background:#22c55e14;color:var(--green)}
+.cblk pre{background:#0c0c0e;padding:16px;overflow-x:auto;font-family:'SF Mono','Fira Code',monospace;color:#b0b0bc;border:1px solid var(--border);border-top:none}
+.cbad{color:var(--red)}.cgood{color:var(--green)}.cmuted{color:var(--muted)}
+
+/* ── ISSUE CARDS ── */
+.issues{display:flex;flex-direction:column;gap:10px}
+.issue{
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:20px 22px;display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:start;
+}
+.issue:hover{border-color:var(--border2)}
+.inum{font-size:11px;font-weight:700;color:var(--muted);padding-top:3px}
+.ititle{font-size:14px;font-weight:700;margin-bottom:6px;line-height:1.3}
+.idesc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:9px}
+.ifix{font-size:12px;color:var(--green);display:flex;gap:5px}
+.ifix::before{content:'→';flex-shrink:0}
+.pill{display:inline-flex;align-items:center;padding:4px 11px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;align-self:flex-start;border:1px solid}
+.pcr{background:#e8161b14;color:var(--red);border-color:#e8161b40}
+.phi{background:#f9731614;color:var(--orange);border-color:#f9731640}
+.pme{background:#f5c51814;color:var(--yellow);border-color:#f5c51840}
+.plo{background:#60a5fa14;color:var(--blue);border-color:#60a5fa40}
+
+/* ── ROADMAP ── */
+.rmap{display:flex;flex-direction:column;gap:9px}
+.rmi{
+  display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:start;
+  background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 22px;
+}
+.rmi:hover{border-color:var(--border2)}
+.rn{font-size:26px;font-weight:900;line-height:1}
+.n1{color:var(--red)}.n2{color:var(--orange)}.n3{color:var(--yellow)}.n4{color:var(--blue)}
+.rtitle{font-size:14px;font-weight:700;margin-bottom:4px}
+.rdesc{font-size:12px;color:var(--muted);line-height:1.55}
+.rtag{font-size:11px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:4px 11px;border-radius:20px;white-space:nowrap;align-self:flex-start;margin-top:2px}
+
+/* ── FINAL ── */
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.fc{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px 26px}
+.fclabel{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.fcnum{font-size:36px;font-weight:900}
+
+/* ── WEEK BOXES ── */
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.wbox{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px}
+.wbox-t{font-size:13px;font-weight:700;margin-bottom:10px}
+.wbox-d{font-size:12px;color:var(--muted);line-height:1.7}
+
+@media(max-width:900px){
+  #top{padding:100px 24px 64px}
+  .hero-score{position:static;margin-bottom:24px;width:100px;height:100px}
+  .hero-score .sn{font-size:32px}
+  .section{padding:64px 20px}
+  hr.div{margin:0 20px}
+  .stats{grid-template-columns:1fr 1fr}
+  .gbg{grid-template-columns:1fr}
+  .ccomp{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .wgrid{grid-template-columns:1fr}
+  .issue{grid-template-columns:1fr auto}
+  .inum{display:none}
+  .rmi{grid-template-columns:36px 1fr auto}
+  #top-nav{padding:0 16px}
+  .nav-logo{font-size:12px}
+  .top-nav-link{padding:5px 8px;font-size:11px}
+  .hero-meta{gap:24px}
+}
+</style>
+</head>
+<body class="lang-en">
+
+<!-- ══ TOP NAV ══ -->
+<nav id="top-nav">
+  <a href="#top" class="nav-logo">ENCORE<span>·</span>AUDIT</a>
+  <div class="nav-links">
+    <button class="top-nav-link" onclick="scrollTo('overview')"><span class="en">Overview</span><span class="ru">Обзор</span></button>
+    <button class="top-nav-link" onclick="scrollTo('visual')"><span class="en">Visual</span><span class="ru">Визуал</span></button>
+    <button class="top-nav-link" onclick="scrollTo('seo')"><span class="en">SEO Audit</span><span class="ru">SEO аудит</span></button>
+    <button class="top-nav-link" onclick="scrollTo('ux')"><span class="en">UX Bugs</span><span class="ru">UX баги</span></button>
+    <button class="top-nav-link" onclick="scrollTo('mobile')"><span class="en">Mobile</span><span class="ru">Мобайл</span></button>
+    <button class="top-nav-link" onclick="scrollTo('roadmap')"><span class="en">Roadmap</span><span class="ru">Роадмап</span></button>
+    <button class="top-nav-link" onclick="scrollTo('closing')"><span class="en">Summary</span><span class="ru">Резюме</span></button>
+  </div>
+  <div class="lang-group">
+    <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="top">
+  <div class="hero-glow"></div>
+  <div class="hero-score"><span class="sn">3.2</span><span class="sl">SEO score</span></div>
+  <div class="hero-eyebrow">
+    <span class="en">Website Audit Report · encore-mena.com · June 2026</span>
+    <span class="ru">Аудит сайта · encore-mena.com · Июнь 2026</span>
+  </div>
+  <h1 class="hero-h1">
+    <span class="en">Site looks great.<br><em>Google sees nothing.</em></span>
+    <span class="ru">Сайт выглядит отлично.<br><em>Google не видит ничего.</em></span>
+  </h1>
+  <p class="hero-sub">
+    <span class="en">Full audit of design, UX, and SEO across all 8 pages. Strong visual identity — but critically invisible to search engines. 22 issues found. Most fixable in days.</span>
+    <span class="ru">Полный аудит дизайна, UX и SEO по всем 8 страницам сайта. Сильная визуальная идентичность — но сайт практически невидим для поисковиков. Найдено 22 проблемы. Большинство решается за дни.</span>
+  </p>
+  <div class="hero-pills">
+    <span class="hpill hpill-r"><span class="en">9 Critical issues</span><span class="ru">9 критических проблем</span></span>
+    <span class="hpill hpill-r"><span class="en">8 High priority</span><span class="ru">8 высокого приоритета</span></span>
+    <span class="hpill hpill-m"><span class="en">5 Medium</span><span class="ru">5 средних</span></span>
+    <span class="hpill hpill-m"><span class="en">8 pages audited</span><span class="ru">8 страниц проверено</span></span>
+    <span class="hpill hpill-m">GCC / MENA market · English</span>
+  </div>
+  <div class="hero-meta">
+    <div class="hm-item"><label><span class="en">Domain</span><span class="ru">Домен</span></label><span>encore-mena.com</span></div>
+    <div class="hm-item"><label><span class="en">Audited</span><span class="ru">Дата</span></label><span>22 Jun 2026</span></div>
+    <div class="hm-item"><label><span class="en">Pages</span><span class="ru">Страниц</span></label><span>8</span></div>
+    <div class="hm-item"><label><span class="en">Total issues</span><span class="ru">Всего проблем</span></label><span>22</span></div>
+    <div class="hm-item"><label><span class="en">Critical</span><span class="ru">Критических</span></label><span style="color:var(--red)">9</span></div>
+  </div>
+</section>
+
+<!-- ══ OVERVIEW ══ -->
+<hr class="div">
+<div class="section fade-in" id="overview">
+  <div class="s-eye">01 — <span class="en">Overview</span><span class="ru">Обзор</span></div>
+  <h2 class="s-title"><span class="en">Key metrics at a glance</span><span class="ru">Ключевые показатели</span></h2>
+  <p class="s-desc">
+    <span class="en">Every number below directly affects how Google ranks the site and how visitors experience it.</span>
+    <span class="ru">Каждый показатель напрямую влияет на позиции в Google и впечатление посетителей.</span>
+  </p>
+  <div class="stats">
+    <div class="stat cr"><span class="stag"><span class="en">Critical</span><span class="ru">Критично</span></span><div class="sbig">0</div><div class="sinfo"><span class="en">Meta descriptions across all 8 pages. Google writes its own — badly.</span><span class="ru">Meta description нет ни на одной из 8 страниц. Google пишет свой — плохо.</span></div></div>
+    <div class="stat cr"><span class="stag"><span class="en">Critical</span><span class="ru">Критично</span></span><div class="sbig">38</div><div class="sinfo"><span class="en">H1 tags on homepage alone. Should be exactly 1.</span><span class="ru">Тегов H1 на главной странице. Должен быть один-единственный.</span></div></div>
+    <div class="stat cr"><span class="stag"><span class="en">Critical</span><span class="ru">Критично</span></span><div class="sbig">0</div><div class="sinfo"><span class="en">Open Graph tags sitewide. Every social share looks broken.</span><span class="ru">Open Graph тегов на всём сайте. Любой шер в соцсетях выглядит как битая ссылка.</span></div></div>
+    <div class="stat cr"><span class="stag"><span class="en">Critical</span><span class="ru">Критично</span></span><div class="sbig">0</div><div class="sinfo"><span class="en">Structured data (JSON-LD). No rich results possible in Google.</span><span class="ru">Структурированных данных (JSON-LD). Расширенные сниппеты в Google невозможны.</span></div></div>
+    <div class="stat wa"><span class="stag"><span class="en">High</span><span class="ru">Высокий</span></span><div class="sbig" style="font-size:28px;padding-top:4px">47/48</div><div class="sinfo"><span class="en">Homepage images missing alt text. Google Images gets nothing.</span><span class="ru">Картинок главной без alt текста. Google Images не получает ничего.</span></div></div>
+    <div class="stat wa"><span class="stag"><span class="en">High</span><span class="ru">Высокий</span></span><div class="sbig">45</div><div class="sinfo"><span class="en">Images without width/height — causes layout shift (CLS ranking factor).</span><span class="ru">Картинок без width/height — вызывает CLS, это фактор ранжирования Google.</span></div></div>
+    <div class="stat wa"><span class="stag"><span class="en">High</span><span class="ru">Высокий</span></span><div class="sbig">6</div><div class="sinfo"><span class="en">Broken links (href="") in hero slider. Clicks do nothing.</span><span class="ru">Битых ссылок (href="") в слайдере героя. Клик не работает.</span></div></div>
+    <div class="stat ok"><span class="stag"><span class="en">Good</span><span class="ru">Хорошо</span></span><div class="sbig" style="font-size:20px;padding-top:8px;line-height:1.5">HTTPS<br>Canonical<br>lang=en</div><div class="sinfo"><span class="en">SSL, canonical tags and HTML lang — all correctly set.</span><span class="ru">SSL, canonical теги и lang атрибут — всё настроено правильно.</span></div></div>
+  </div>
+</div>
+
+<!-- ══ VISUAL AUDIT ══ -->
+<hr class="div">
+<div class="section fade-in" id="visual">
+  <div class="s-eye">02 — <span class="en">Visual Audit</span><span class="ru">Визуальный аудит</span></div>
+  <h2 class="s-title"><span class="en">What works. What doesn't.</span><span class="ru">Что работает. Что нет.</span></h2>
+  <p class="s-desc">
+    <span class="en">Screenshots taken after 4-second wait to allow animations and lazy-load to complete.</span>
+    <span class="ru">Скриншоты сделаны через 4 секунды, чтобы анимации и lazy-load успели отработать.</span>
+  </p>
+
+  <div class="gbg">
+    <div class="gbc good">
+      <div class="gbh good"><span>✅</span><span class="gbl"><span class="en">WORKS — Homepage hero & design</span><span class="ru">РАБОТАЕТ — Герой и общий дизайн</span></span></div>
+      <div class="gbi"><img src="s-home-full.png" style="height:240px;object-fit:cover;object-position:top"></div>
+      <div class="gbb"><ul class="pts">
+        <li><span class="ic" style="color:var(--green)">✓</span><span class="en">Strong visual identity — bold red/black palette, sharp typography</span><span class="ru">Сильная визуальная идентичность — контрастная красно-чёрная палитра, чёткая типографика</span></li>
+        <li><span class="ic" style="color:var(--green)">✓</span><span class="en">Hero slider loads project images correctly after animations complete</span><span class="ru">Слайдер героя загружает картинки проектов корректно после завершения анимаций</span></li>
+        <li><span class="ic" style="color:var(--green)">✓</span><span class="en">Agency positioning is immediately clear — "Marketing Agency" above the fold</span><span class="ru">Позиционирование агентства сразу понятно — "Marketing Agency" видно без прокрутки</span></li>
+        <li><span class="ic" style="color:var(--green)">✓</span><span class="en">Desktop navigation is clean and all 7 links are accessible</span><span class="ru">Навигация на десктопе чистая, все 7 ссылок доступны</span></li>
+      </ul></div>
+    </div>
+
+    <div class="gbc bad">
+      <div class="gbh bad"><span>❌</span><span class="gbl"><span class="en">BUG — "Our Cases" black boxes</span><span class="ru">БАГ — Чёрные блоки в секции "Наши кейсы"</span></span></div>
+      <div class="gbi"><img src="s-home-full.png" style="height:240px;object-fit:cover;object-position:center 56%"></div>
+      <div class="gbb"><ul class="pts">
+        <li><span class="ic" style="color:var(--red)">✗</span><span class="en">"Our Cases" section stays black even after 4 sec wait — JS scroll-trigger lazy load</span><span class="ru">Секция "Наши кейсы" остаётся чёрной даже через 4 сек — JS scroll-trigger lazy load</span></li>
+        <li><span class="ic" style="color:var(--red)">✗</span><span class="en">Google's crawler may not trigger scroll events — images invisible to search</span><span class="ru">Краулер Google не триггерит scroll event — картинки невидимы для поиска</span></li>
+        <li><span class="ic" style="color:var(--orange)">⚠</span><span class="en">Blog thumbnails in homepage section also remain black</span><span class="ru">Превью блога на главной тоже остаются чёрными</span></li>
+        <li><span class="ic" style="color:var(--orange)">⚠</span><span class="en">Fix: replace JS scroll-trigger with native loading="lazy"</span><span class="ru">Фикс: заменить JS scroll-trigger на нативный атрибут loading="lazy"</span></li>
+      </ul></div>
+    </div>
+
+    <div class="gbc good">
+      <div class="gbh good"><span>✅</span><span class="gbl"><span class="en">WORKS — Blog page</span><span class="ru">РАБОТАЕТ — Страница блога</span></span></div>
+      <div class="gbi"><img src="s-blog.png" style="height:240px;object-fit:cover;object-position:top"></div>
+      <div class="gbb"><ul class="pts">
+        <li><span class="ic" style="color:var(--green)">✓</span><span class="en">Blog thumbnails load correctly on /blog/ — images are visible</span><span class="ru">Превью постов корректно загружаются на /blog/ — картинки видны</span></li>
+        <li><span class="ic" style="color:var(--green)">✓</span><span class="en">Category filter tags are present (All Cases, Business, Marketing)</span><span class="ru">Фильтры по категориям работают (All Cases, Business, Marketing)</span></li>
+        <li><span class="ic" style="color:var(--green)">✓</span><span class="en">Post cards have clear hierarchy: category tag → title</span><span class="ru">Карточки постов имеют чёткую иерархию: тег категории → заголовок</span></li>
+      </ul></div>
+    </div>
+
+    <div class="gbc bad">
+      <div class="gbh bad"><span>❌</span><span class="gbl"><span class="en">BUG — Projects grid: rows 2+ stay black</span><span class="ru">БАГ — Сетка проектов: строки 2+ остаются чёрными</span></span></div>
+      <div class="gbi"><img src="s-projects.png" style="height:240px;object-fit:cover;object-position:top"></div>
+      <div class="gbb"><ul class="pts">
+        <li><span class="ic" style="color:var(--green)">✓</span><span class="en">First row of project cards loads correctly (ARTDOM, artwork, TUD)</span><span class="ru">Первый ряд карточек загружается корректно (ARTDOM, artwork, TUD)</span></li>
+        <li><span class="ic" style="color:var(--red)">✗</span><span class="en">All cards below the fold remain black — same scroll-trigger issue</span><span class="ru">Все карточки ниже экрана остаются чёрными — та же проблема со scroll-trigger</span></li>
+        <li><span class="ic" style="color:var(--red)">✗</span><span class="en">Visitors scrolling the projects page see a broken, incomplete grid</span><span class="ru">Посетители при прокрутке видят сломанную, незаполненную сетку</span></li>
+      </ul></div>
+    </div>
+
+    <div class="gbc good">
+      <div class="gbh good"><span>✅</span><span class="gbl"><span class="en">WORKS — Services page</span><span class="ru">РАБОТАЕТ — Страница услуг</span></span></div>
+      <div class="gbi"><img src="s-services.png" style="height:240px;object-fit:cover;object-position:top"></div>
+      <div class="gbb"><ul class="pts">
+        <li><span class="ic" style="color:var(--green)">✓</span><span class="en">Service descriptions are clear, well-written, and scannable</span><span class="ru">Описания услуг понятные, хорошо написанные и легко читаются</span></li>
+        <li><span class="ic" style="color:var(--green)">✓</span><span class="en">Accordion layout works — each service has expanded text</span><span class="ru">Аккордеон работает — каждая услуга раскрывается с описанием</span></li>
+        <li><span class="ic" style="color:var(--orange)">⚠</span><span class="en">No service icons or visuals — very text-heavy, low visual engagement</span><span class="ru">Нет иконок или визуалов — страница перегружена текстом, мало вовлечения</span></li>
+      </ul></div>
+    </div>
+
+    <div class="gbc bad">
+      <div class="gbh bad"><span>❌</span><span class="gbl"><span class="en">BUG — Case detail: mid-page images black</span><span class="ru">БАГ — Детальная страница кейса: картинки посередине чёрные</span></span></div>
+      <div class="gbi"><img src="s-case-detail.png" style="height:240px;object-fit:cover;object-position:top"></div>
+      <div class="gbb"><ul class="pts">
+        <li><span class="ic" style="color:var(--green)">✓</span><span class="en">Case hero image loads correctly (ARTDOM red curtain visible)</span><span class="ru">Главная картинка кейса загружается корректно (видна красная занавесь ARTDOM)</span></li>
+        <li><span class="ic" style="color:var(--red)">✗</span><span class="en">Mid-page case images (before/after, goal photos) stay black</span><span class="ru">Картинки посередине страницы (до/после, цели) остаются чёрными</span></li>
+        <li><span class="ic" style="color:var(--red)">✗</span><span class="en">Undermines presentation quality of client work — worst place for a bug</span><span class="ru">Разрушает качество презентации кейсов — худшее место для бага</span></li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SEO AUDIT ══ -->
+<hr class="div">
+<div class="section fade-in" id="seo">
+  <div class="s-eye">03 — <span class="en">SEO Audit</span><span class="ru">SEO аудит</span></div>
+  <h2 class="s-title"><span class="en">Page-by-page SEO status</span><span class="ru">SEO статус по каждой странице</span></h2>
+  <p class="s-desc">
+    <span class="en">Every page checked for title, meta description, Open Graph, H1 structure, structured data, image alt.</span>
+    <span class="ru">Каждая страница проверена на: title, meta description, Open Graph, структуру H1, структурированные данные, alt текст картинок.</span>
+  </p>
+
+  <div class="twrap">
+    <table>
+      <thead><tr>
+        <th><span class="en">Page</span><span class="ru">Страница</span></th>
+        <th>Title</th>
+        <th>Meta desc</th>
+        <th>Open Graph</th>
+        <th>H1</th>
+        <th>Schema</th>
+        <th>Alt</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><b>/</b> <span style="font-size:11px;color:var(--muted)"><br>Homepage</span></td><td><span class="w">⚠</span> <span class="cw">"Encore"</span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb">38 H1</span></td><td><span class="x">✗</span> <span class="cb"><span class="en">None</span><span class="ru">Нет</span></span></td><td><span class="cb">47/48</span></td></tr>
+        <tr><td><b>/projects/</b></td><td><span class="w">⚠</span> <span class="cw">"Projects – Encore"</span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb">21 H1</span></td><td><span class="x">✗</span> <span class="cb"><span class="en">None</span><span class="ru">Нет</span></span></td><td><span class="cb">31/32</span></td></tr>
+        <tr><td><b>/about-us/</b></td><td><span class="w">⚠</span> <span class="cw">"About us – Encore"</span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Multiple</span><span class="ru">Много</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">None</span><span class="ru">Нет</span></span></td><td><span class="cb"><span class="en">All missing</span><span class="ru">Все</span></span></td></tr>
+        <tr><td><b>/services/</b></td><td><span class="w">⚠</span> <span class="cw">"Services – Encore"</span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb">15 H1</span></td><td><span class="x">✗</span> <span class="cb"><span class="en">None</span><span class="ru">Нет</span></span></td><td><span class="cb">1/2</span></td></tr>
+        <tr><td><b>/cases-base/</b></td><td><span class="w">⚠</span> <span class="cw">"Cases base – Encore"</span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Multiple</span><span class="ru">Много</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">None</span><span class="ru">Нет</span></span></td><td><span class="cb"><span class="en">All missing</span><span class="ru">Все</span></span></td></tr>
+        <tr><td><b>/blog/</b></td><td><span class="w">⚠</span> <span class="cw">"Blog – Encore"</span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Multiple</span><span class="ru">Много</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">None</span><span class="ru">Нет</span></span></td><td><span class="cb"><span class="en">All missing</span><span class="ru">Все</span></span></td></tr>
+        <tr><td><b>/blog-post/</b></td><td><span class="w">⚠</span> <span class="cw"><span class="en">Long, no structure</span><span class="ru">Длинный, без структуры</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb">11 H1</span></td><td><span class="x">✗</span> <span class="cb"><span class="en">No Article</span><span class="ru">Нет Article</span></span></td><td><span class="cb">8/9</span></td></tr>
+        <tr><td><b>/projects/artdom/</b></td><td><span class="c">✓</span> <span class="co">"ARTDOM – Encore"</span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Missing</span><span class="ru">Нет</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">Multiple+empty</span><span class="ru">Много+пустые</span></span></td><td><span class="x">✗</span> <span class="cb"><span class="en">None</span><span class="ru">Нет</span></span></td><td><span class="cb"><span class="en">Most missing</span><span class="ru">Большинство</span></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- BEFORE / AFTER -->
+  <h3 style="font-size:17px;font-weight:700;margin-bottom:6px">
+    <span class="en">Before vs. After — Homepage &lt;head&gt;</span>
+    <span class="ru">До и после — &lt;head&gt; главной страницы</span>
+  </h3>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:4px">
+    <span class="en">This alone changes how Google and social platforms see the site.</span>
+    <span class="ru">Только это изменение кардинально меняет то, как Google и соцсети воспринимают сайт.</span>
+  </p>
+
+  <div class="ccomp">
+    <div class="cblk before">
+      <div class="cbh">✗ <span class="en">Current — what Google sees now</span><span class="ru">Сейчас — что видит Google</span></div>
+      <pre>
+<span class="cbad">&lt;title&gt;Encore&lt;/title&gt;</span>
+
+<span class="cmuted">&lt;!-- meta description: ОТСУТСТВУЕТ --&gt;</span>
+<span class="cmuted">&lt;!-- og:title: ОТСУТСТВУЕТ --&gt;</span>
+<span class="cmuted">&lt;!-- og:description: ОТСУТСТВУЕТ --&gt;</span>
+<span class="cmuted">&lt;!-- og:image: ОТСУТСТВУЕТ --&gt;</span>
+<span class="cmuted">&lt;!-- JSON-LD schema: ОТСУТСТВУЕТ --&gt;</span>
+
+<span class="cmuted">&lt;!-- H1 × 38 на странице --&gt;</span>
+<span class="cmuted">&lt;!-- 47/48 картинок без alt --&gt;</span>
+      </pre>
+    </div>
+    <div class="cblk after">
+      <div class="cbh">✓ <span class="en">Recommended</span><span class="ru">Рекомендуется</span></div>
+      <pre>
+<span class="cgood">&lt;title&gt;Encore | Marketing Agency MENA
+  | PR &amp; Brand Growth&lt;/title&gt;</span>
+
+<span class="cgood">&lt;meta name="description" content=
+  "Encore — маркетинговое агентство
+  для брендов в ОАЭ, Саудовской Аравии
+  и регионе MENA. PR, digital, события
+  и стратегия бренда."&gt;</span>
+
+<span class="cgood">&lt;meta property="og:title" content="…"&gt;
+&lt;meta property="og:description" content="…"&gt;
+&lt;meta property="og:image" content="…og.jpg"&gt;
+&lt;meta property="og:type" content="website"&gt;</span>
+
+<span class="cgood">&lt;script type="application/ld+json"&gt;
+{ "@type": "Organization", … }
+&lt;/script&gt;</span>
+      </pre>
+    </div>
+  </div>
+
+  <!-- SEO ISSUES DETAIL -->
+  <h3 style="font-size:17px;font-weight:700;margin:36px 0 16px">
+    <span class="en">SEO issues — detailed</span>
+    <span class="ru">SEO проблемы — подробно</span>
+  </h3>
+
+  <div class="issues">
+    <div class="issue"><span class="inum">01</span><div>
+      <div class="ititle"><span class="en">No meta descriptions — on any of the 8 pages</span><span class="ru">Нет meta description ни на одной из 8 страниц</span></div>
+      <div class="idesc"><span class="en">Google writes its own snippet from random body text — usually poor. CTR from search drops 20–30% without a controlled description.</span><span class="ru">Google сам пишет сниппет из случайного текста — обычно плохого. CTR из поиска падает на 20–30% без управляемого описания.</span></div>
+      <div class="ifix"><span class="en">Write unique 140–160 char descriptions per page with target keywords + value prop + location (UAE / GCC).</span><span class="ru">Написать уникальные описания 140–160 символов для каждой страницы: ключевые слова + ценность + локация (ОАЭ / GCC).</span></div>
+    </div><span class="pill pcr"><span class="en">Critical</span><span class="ru">Критично</span></span></div>
+
+    <div class="issue"><span class="inum">02</span><div>
+      <div class="ititle"><span class="en">Homepage title is just "Encore" — zero keywords</span><span class="ru">Title главной — просто "Encore" — ноль ключевых слов</span></div>
+      <div class="idesc"><span class="en">The &lt;title&gt; is the blue link in Google results. "Encore" tells Google and users nothing about the business. Nobody searching "marketing agency Dubai" or "PR agency Saudi Arabia" will find this site.</span><span class="ru">Title — это синяя ссылка в результатах Google. "Encore" не говорит Google и пользователям ничего о бизнесе. Никто, ищущий "marketing agency Dubai" или "PR agency Riyadh", не найдёт этот сайт.</span></div>
+      <div class="ifix"><span class="en">Change to: "Encore | Marketing Agency MENA | PR, Brand Strategy & Digital Growth"</span><span class="ru">Изменить на: "Encore | Маркетинговое агентство MENA | PR, стратегия бренда и диджитал"</span></div>
+    </div><span class="pill pcr"><span class="en">Critical</span><span class="ru">Критично</span></span></div>
+
+    <div class="issue"><span class="inum">03</span><div>
+      <div class="ititle"><span class="en">38 H1 tags on homepage — should be exactly 1</span><span class="ru">38 тегов H1 на главной — должен быть ровно 1</span></div>
+      <div class="idesc"><span class="en">Every section header, card title, and footer label uses &lt;h1&gt;. Google uses H1 to understand the page's core topic. With 38 competing H1s, none carry weight. Same problem on all pages: 21 H1s on Projects, 15 on Services, 11 on blog posts.</span><span class="ru">Каждый заголовок секции, заголовок карточки и лейбл футера используют &lt;h1&gt;. Google ориентируется на H1 чтобы понять основную тему страницы. Среди 38 конкурирующих H1 ни один не имеет веса. Та же проблема везде: 21 H1 на Projects, 15 на Services, 11 в постах блога.</span></div>
+      <div class="ifix"><span class="en">One H1 per page (main topic). Section headings → H2. Card titles → H3. Requires a CMS/theme developer fix.</span><span class="ru">Один H1 на страницу (основная тема). Заголовки секций → H2. Заголовки карточек → H3. Нужна правка в теме/CMS разработчиком.</span></div>
+    </div><span class="pill pcr"><span class="en">Critical</span><span class="ru">Критично</span></span></div>
+
+    <div class="issue"><span class="inum">04</span><div>
+      <div class="ititle"><span class="en">Zero Open Graph tags — every social share looks broken</span><span class="ru">Ноль Open Graph тегов — любой шер в соцсетях выглядит сломанным</span></div>
+      <div class="idesc"><span class="en">When anyone shares encore-mena.com on LinkedIn, WhatsApp, or email — no image, no title, no description appear. For a marketing agency presenting itself to enterprise clients in the GCC, this is a direct credibility issue. Clients share the URL in meetings and the preview looks unprofessional.</span><span class="ru">Когда кто-то делает шер encore-mena.com в LinkedIn, WhatsApp или email — нет ни картинки, ни заголовка, ни описания. Для маркетингового агентства, презентующего себя корпоративным клиентам в GCC, это прямой удар по репутации. Клиенты кидают ссылку на встречах — превью выглядит непрофессионально.</span></div>
+      <div class="ifix"><span class="en">Add og:title, og:description, og:image (1200×630px), og:type to every page. Create a branded OG cover image.</span><span class="ru">Добавить og:title, og:description, og:image (1200×630px), og:type на каждую страницу. Создать брендированную OG-обложку.</span></div>
+    </div><span class="pill pcr"><span class="en">Critical</span><span class="ru">Критично</span></span></div>
+
+    <div class="issue"><span class="inum">05</span><div>
+      <div class="ititle"><span class="en">Zero structured data (JSON-LD) across the entire site</span><span class="ru">Ноль структурированных данных (JSON-LD) на всём сайте</span></div>
+      <div class="idesc"><span class="en">No Organization, WebSite, Article, or BreadcrumbList schemas anywhere. Google can't generate rich results — no sitelinks, no article dates, no knowledge panel. Competitors with schema markup win more SERP real estate for the same content.</span><span class="ru">Нет ни Organization, ни WebSite, ни Article, ни BreadcrumbList. Google не может генерировать расширенные сниппеты — нет sitelinks, дат статей, knowledge panel. Конкуренты со schema занимают больше места в поиске при том же контенте.</span></div>
+      <div class="ifix"><span class="en">Add: Organization + WebSite on homepage. Article on blog posts. BreadcrumbList on project pages.</span><span class="ru">Добавить: Organization + WebSite на главной. Article на постах блога. BreadcrumbList на страницах проектов.</span></div>
+    </div><span class="pill pcr"><span class="en">Critical</span><span class="ru">Критично</span></span></div>
+
+    <div class="issue"><span class="inum">06</span><div>
+      <div class="ititle"><span class="en">47 of 48 homepage images missing alt text</span><span class="ru">47 из 48 картинок главной без alt текста</span></div>
+      <div class="idesc"><span class="en">Alt text feeds Google Image search (a discovery channel) and screen readers. Client logos, project covers, service icons — all have empty alt attributes. Projects page: 31/32 missing. Blog posts: 8/9 missing.</span><span class="ru">Alt текст — это сигнал для Google Картинок (канал трафика) и для скринридеров. Логотипы клиентов, обложки проектов, иконки услуг — у всех пустой alt. Страница Projects: 31/32 без alt. Посты блога: 8/9 без alt.</span></div>
+      <div class="ifix"><span class="en">Descriptive alt for every image: client logos, project covers, service icons. Logo → "Encore — Marketing Agency MENA".</span><span class="ru">Описательный alt для каждой картинки: логотипы, обложки проектов, иконки. Логотип → "Encore — Маркетинговое агентство MENA".</span></div>
+    </div><span class="pill pcr"><span class="en">Critical</span><span class="ru">Критично</span></span></div>
+
+    <div class="issue"><span class="inum">07</span><div>
+      <div class="ititle"><span class="en">45 images missing width/height — CLS ranking penalty</span><span class="ru">45 картинок без width/height — штраф за CLS в ранжировании</span></div>
+      <div class="idesc"><span class="en">CLS (Cumulative Layout Shift) is a Core Web Vital Google uses in rankings. Images with no declared dimensions cause the page to jump as they load. CLS above 0.1 is rated "Poor" — likely exceeded here with 45 undimensioned images.</span><span class="ru">CLS (Cumulative Layout Shift) — это Core Web Vital, который Google использует при ранжировании. Картинки без заданных размеров вызывают прыжки страницы при загрузке. CLS выше 0.1 — это "Poor". С 45 картинками без размеров этот порог наверняка превышен.</span></div>
+      <div class="ifix"><span class="en">Add explicit width + height to all img elements, or use CSS aspect-ratio containers.</span><span class="ru">Добавить явные width + height ко всем img, либо использовать CSS aspect-ratio контейнеры.</span></div>
+    </div><span class="pill phi"><span class="en">High</span><span class="ru">Высокий</span></span></div>
+
+    <div class="issue"><span class="inum">08</span><div>
+      <div class="ititle"><span class="en">Blog posts: no author, no publish date, no Article schema</span><span class="ru">Посты блога: нет автора, нет даты публикации, нет Article schema</span></div>
+      <div class="idesc"><span class="en">Blog is the primary Google discovery channel for agencies. Without article:published_time, author meta, and Article JSON-LD, Google can't evaluate content freshness or authority. Missing E-E-A-T signals that affect content rankings.</span><span class="ru">Блог — основной канал органического трафика для агентств. Без article:published_time, meta автора и Article JSON-LD Google не может оценить свежесть и авторитетность контента. Нет E-E-A-T сигналов, которые влияют на позиции контента.</span></div>
+      <div class="ifix"><span class="en">Add visible author bio + publish date on each post. Add Article JSON-LD with: headline, datePublished, author, image.</span><span class="ru">Добавить видимое имя автора и дату на каждый пост. Добавить Article JSON-LD с: headline, datePublished, author, image.</span></div>
+    </div><span class="pill phi"><span class="en">High</span><span class="ru">Высокий</span></span></div>
+
+    <div class="issue"><span class="inum">09</span><div>
+      <div class="ititle"><span class="en">Blog URL slugs don't match post titles</span><span class="ru">URL блога не соответствует заголовкам постов</span></div>
+      <div class="idesc"><span class="en">Example: URL is /from-clicks-to-clients-how-to-turn-traffic-into-real-revenue/ but the page title is "How businesses should approach marketing during uncertainty in the Middle East". Content was swapped without updating the URL — loses SEO equity.</span><span class="ru">Пример: URL — /from-clicks-to-clients-how-to-turn-traffic-into-real-revenue/, а заголовок страницы — "How businesses should approach marketing during uncertainty in the Middle East". Контент заменили, не обновив URL — теряется SEO ценность.</span></div>
+      <div class="ifix"><span class="en">Update URL slug to match title keywords. Set 301 redirect from old URL to new.</span><span class="ru">Обновить URL slug под ключевые слова из заголовка. Настроить 301 редирект со старого URL на новый.</span></div>
+    </div><span class="pill phi"><span class="en">High</span><span class="ru">Высокий</span></span></div>
+  </div>
+</div>
+
+<!-- ══ UX BUGS ══ -->
+<hr class="div">
+<div class="section fade-in" id="ux">
+  <div class="s-eye">04 — <span class="en">UX & Design Bugs</span><span class="ru">UX и дизайн баги</span></div>
+  <h2 class="s-title"><span class="en">What's broken for visitors</span><span class="ru">Что сломано для посетителей</span></h2>
+
+  <div class="issues">
+    <div class="issue"><span class="inum">10</span><div>
+      <div class="ititle"><span class="en">Hero slider: 6 project cards are completely unclickable</span><span class="ru">Слайдер героя: 6 карточек проектов совсем не кликабельны</span></div>
+      <div class="idesc"><span class="en">6 project cards have href="" — an empty link. Clicking reloads the page or does nothing. This is the most prominent section of the homepage — the first thing visitors try to click.</span><span class="ru">6 карточек проектов имеют href="" — пустую ссылку. Клик перезагружает страницу или не делает ничего. Это самая заметная секция главной — первое, на что кликают посетители.</span></div>
+      <div class="ifix"><span class="en">Map each card link to correct project URL: /projects/artdom/, /projects/tud-x-chupa-chups/, etc. Test all 6.</span><span class="ru">Прописать каждой карточке правильный URL проекта: /projects/artdom/, /projects/tud-x-chupa-chups/ и т.д. Проверить все 6.</span></div>
+    </div><span class="pill pcr"><span class="en">Critical</span><span class="ru">Критично</span></span></div>
+
+    <div class="issue"><span class="inum">11</span><div>
+      <div class="ititle"><span class="en">JS scroll-trigger lazy load — below-fold images stay black everywhere</span><span class="ru">JS scroll-trigger lazy load — картинки ниже экрана везде остаются чёрными</span></div>
+      <div class="idesc"><span class="en">Custom JS scroll-trigger lazy loading doesn't fire for off-screen images during full-page rendering. Affects: "Our Cases" homepage section, rows 2+ on /projects/, all mid-page images on case pages. Google's crawler may not trigger scroll events — images become invisible to search indexing.</span><span class="ru">Кастомный JS scroll-trigger lazy load не срабатывает для картинок вне экрана при полной отрисовке страницы. Затронуто: секция "Our Cases" на главной, строки 2+ на /projects/, все картинки посередине страниц кейсов. Краулер Google может не триггерить scroll events — картинки становятся невидимыми для индексации.</span></div>
+      <div class="ifix"><span class="en">Replace custom JS with native HTML attribute loading="lazy". Browsers and Google handle it natively — zero JS needed.</span><span class="ru">Заменить кастомный JS на нативный HTML атрибут loading="lazy". Браузеры и Google обрабатывают это нативно — JavaScript не нужен.</span></div>
+    </div><span class="pill pcr"><span class="en">Critical</span><span class="ru">Критично</span></span></div>
+
+    <div class="issue"><span class="inum">12</span><div>
+      <div class="ititle"><span class="en">Blog "Other articles" shows the current post as a related article</span><span class="ru">Блог: в "Other articles" показывается текущий пост как связанный</span></div>
+      <div class="idesc"><span class="en">On every blog post page, the "Other articles" section includes the post the user is currently reading as the first related item. CMS query bug — current post ID not excluded from the related posts query.</span><span class="ru">На каждой странице поста в секции "Other articles" первым пунктом стоит тот пост, который пользователь сейчас читает. Баг в CMS запросе — текущий post ID не исключается из выборки похожих постов.</span></div>
+      <div class="ifix"><span class="en">Add filter to exclude current post ID from the related posts query (get_the_ID() in WordPress or equivalent).</span><span class="ru">Добавить фильтр для исключения текущего post ID из запроса похожих постов (get_the_ID() в WordPress или эквивалент).</span></div>
+    </div><span class="pill phi"><span class="en">High</span><span class="ru">Высокий</span></span></div>
+
+    <div class="issue"><span class="inum">13</span><div>
+      <div class="ititle"><span class="en">Navigation is inconsistent in 3 places on the site</span><span class="ru">Навигация противоречива в 3 местах сайта</span></div>
+      <div class="idesc">
+        <span class="en"><b>Header:</b> Home, Projects, About us, Services, Cases base, Blog, Contacts (7 items)<br><b>Footer:</b> projects, about us, services, blog, contacts (5 items — no Cases base)<br><b>CTA "View all cases":</b> links to /projects — not /cases-base</span>
+        <span class="ru"><b>Хедер:</b> Home, Projects, About us, Services, Cases base, Blog, Contacts (7 пунктов)<br><b>Футер:</b> projects, about us, services, blog, contacts (5 пунктов — нет Cases base)<br><b>Кнопка "View all cases":</b> ведёт на /projects — не на /cases-base</span>
+      </div>
+      <div class="ifix"><span class="en">Decide: merge Projects + Cases base, or define their difference. Sync all 3 nav instances. Fix CTA button URL.</span><span class="ru">Решить: слить Projects и Cases base или объяснить их разницу. Синхронизировать все 3 экземпляра навигации. Исправить URL кнопки.</span></div>
+    </div><span class="pill phi"><span class="en">High</span><span class="ru">Высокий</span></span></div>
+
+    <div class="issue"><span class="inum">14</span><div>
+      <div class="ititle"><span class="en">"Cases base" — non-standard, confusing English</span><span class="ru">"Cases base" — нестандартный, путающий английский</span></div>
+      <div class="idesc"><span class="en">"Cases base" is not standard English. Enterprise clients and GCC prospects expect "Case Studies", "Portfolio", or "Our Work". Reads like a translation artifact left from internal naming.</span><span class="ru">"Cases base" — не стандартный английский термин. Корпоративные клиенты и заказчики из GCC ожидают "Case Studies", "Portfolio" или "Our Work". Звучит как артефакт перевода из внутреннего названия.</span></div>
+      <div class="ifix"><span class="en">Rename to "Case Studies" everywhere. Update URL slug. Add 301 redirect from /cases-base/ → /case-studies/.</span><span class="ru">Переименовать в "Case Studies" везде. Обновить URL slug. Добавить 301 редирект с /cases-base/ → /case-studies/.</span></div>
+    </div><span class="pill pme"><span class="en">Medium</span><span class="ru">Средний</span></span></div>
+
+    <div class="issue"><span class="inum">15</span><div>
+      <div class="ititle"><span class="en">TrustedSite badge fires 2 JS errors on every page load</span><span class="ru">TrustedSite badge даёт 2 JS ошибки при каждой загрузке страницы</span></div>
+      <div class="idesc"><span class="en">The TrustedSite script requests config from S3 for encore-mena.com and gets 403 Forbidden — twice per page. Fires on every page for every visitor. Domain not registered with TrustedSite or subscription expired. Result: 2 console errors + 2 wasted network requests per pageload.</span><span class="ru">Скрипт TrustedSite запрашивает конфиг с S3 для encore-mena.com и получает 403 Forbidden — дважды на каждой странице. Срабатывает для каждого посетителя. Домен не зарегистрирован в TrustedSite или истекла подписка. Итог: 2 JS ошибки + 2 лишних сетевых запроса при каждой загрузке.</span></div>
+      <div class="ifix"><span class="en">Option A: complete TrustedSite domain verification. Option B: remove the script entirely until configured.</span><span class="ru">Вариант A: завершить верификацию домена в TrustedSite. Вариант B: удалить скрипт полностью до завершения настройки.</span></div>
+    </div><span class="pill phi"><span class="en">High</span><span class="ru">Высокий</span></span></div>
+
+    <div class="issue"><span class="inum">16</span><div>
+      <div class="ititle"><span class="en">2 empty H1 elements in the DOM</span><span class="ru">2 пустых тега H1 в DOM</span></div>
+      <div class="idesc"><span class="en">Project detail pages contain &lt;h1&gt;&lt;/h1&gt; tags with no text content. These appear in the accessibility tree and confuse screen readers. CMS template bug — a dynamic field rendered nothing.</span><span class="ru">Страницы детализации проекта содержат теги &lt;h1&gt;&lt;/h1&gt; без текста внутри. Они появляются в accessibility tree и сбивают скринридеры. Баг в шаблоне CMS — динамическое поле ничего не вывело.</span></div>
+      <div class="ifix"><span class="en">Find and remove all empty heading elements. Check all project and case page templates.</span><span class="ru">Найти и удалить все пустые теги заголовков. Проверить все шаблоны страниц проектов и кейсов.</span></div>
+    </div><span class="pill pme"><span class="en">Medium</span><span class="ru">Средний</span></span></div>
+  </div>
+</div>
+
+<!-- ══ MOBILE ══ -->
+<hr class="div">
+<div class="section fade-in" id="mobile">
+  <div class="s-eye">05 — <span class="en">Mobile Audit</span><span class="ru">Мобильный аудит</span></div>
+  <h2 class="s-title"><span class="en">Mobile at 375px</span><span class="ru">Мобайл 375px</span></h2>
+  <p class="s-desc">
+    <span class="en">iPhone SE / standard mobile viewport. GCC region has 70%+ mobile internet usage.</span>
+    <span class="ru">iPhone SE / стандартный мобильный viewport. В регионе GCC 70%+ интернет-трафика — мобильный.</span>
+  </p>
+
+  <div style="display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start">
+    <div style="border-radius:10px;overflow:hidden;border:1px solid var(--border);background:#000">
+      <img src="s-mobile-home.png" style="width:100%">
+      <div style="font-size:12px;color:var(--muted);padding:10px 14px;background:var(--card);border-top:1px solid var(--border)">375px · <span class="en">4 sec wait</span><span class="ru">4 сек ожидание</span></div>
+    </div>
+    <div>
+      <ul class="pts" style="margin-top:0">
+        <li><span class="ic" style="color:var(--green)">✓</span><span class="en"><b>Hero</b> — large type, image and "Get Quote" button visible</span><span class="ru"><b>Герой</b> — крупный текст, картинка и кнопка "Get Quote" видны</span></li>
+        <li><span class="ic" style="color:var(--green)">✓</span><span class="en"><b>About section</b> — text and client logo strip visible</span><span class="ru"><b>About секция</b> — текст и полоса с логотипами клиентов видны</span></li>
+        <li><span class="ic" style="color:var(--red)">✗</span><span class="en"><b>Services accordion</b> — all black boxes, nothing visible</span><span class="ru"><b>Аккордеон услуг</b> — всё в чёрных блоках, ничего не видно</span></li>
+        <li><span class="ic" style="color:var(--red)">✗</span><span class="en"><b>"Our Cases"</b> — black boxes, same lazy load issue as desktop</span><span class="ru"><b>"Our Cases"</b> — чёрные блоки, та же проблема lazy load что и на десктопе</span></li>
+        <li><span class="ic" style="color:var(--red)">✗</span><span class="en"><b>Blog thumbnails</b> — not visible on mobile homepage</span><span class="ru"><b>Превью блога</b> — не видны на главной на мобайл</span></li>
+        <li><span class="ic" style="color:var(--orange)">⚠</span><span class="en"><b>Hamburger menu</b> — not clearly visible in screenshot, needs device verification</span><span class="ru"><b>Гамбургер меню</b> — не видно чётко на скриншоте, требует проверки на реальном устройстве</span></li>
+        <li><span class="ic" style="color:var(--orange)">⚠</span><span class="en"><b>Contact form</b> — very far down, no visible CTA above it</span><span class="ru"><b>Форма контакта</b> — очень далеко внизу, нет видимого CTA выше</span></li>
+      </ul>
+      <div style="margin-top:20px;background:var(--card);border:1px solid #e8161b2a;border-radius:8px;padding:16px 18px">
+        <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:10px"><span class="en">Key mobile risk</span><span class="ru">Ключевой мобильный риск</span></div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65">
+          <span class="en">GCC clients browse on mobile first. The "Our Cases" section — the primary social proof — is invisible on mobile due to the scroll-trigger lazy load bug. A potential client scrolling on their phone sees blank boxes where project work should be. This is the highest-impact mobile issue to fix first.</span>
+          <span class="ru">Клиенты GCC просматривают сайты с мобайла в первую очередь. Секция "Our Cases" — главное социальное доказательство — невидима на мобайле из-за бага со scroll-trigger lazy load. Потенциальный клиент, скроллящий с телефона, видит пустые блоки вместо кейсов. Это самое критичное мобильное исправление.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ROADMAP ══ -->
+<hr class="div">
+<div class="section fade-in" id="roadmap">
+  <div class="s-eye">06 — <span class="en">Roadmap</span><span class="ru">Роадмап</span></div>
+  <h2 class="s-title"><span class="en">What to fix and in what order</span><span class="ru">Что фиксить и в каком порядке</span></h2>
+  <p class="s-desc">
+    <span class="en">Ordered by impact. Priority 1 items are the highest-value, lowest-effort fixes.</span>
+    <span class="ru">Отсортировано по влиянию. Приоритет 1 — максимальный эффект при минимальных усилиях.</span>
+  </p>
+
+  <div class="rmap">
+    <div class="rmi"><span class="rn n1">1</span><div><div class="rtitle"><span class="en">Fix lazy load — replace JS scroll-trigger with native loading="lazy"</span><span class="ru">Починить lazy load — заменить JS scroll-trigger на нативный loading="lazy"</span></div><div class="rdesc"><span class="en">Fixes black images sitewide (Projects, cases, homepage "Our Cases", mobile). Also fixes Google's inability to index these images.</span><span class="ru">Исправляет чёрные картинки везде (Projects, кейсы, главная "Our Cases", мобайл). Также исправляет невидимость картинок для Google.</span></div></div><span class="rtag">Dev: 2–4 hrs</span></div>
+
+    <div class="rmi"><span class="rn n1">2</span><div><div class="rtitle"><span class="en">Fix H1 structure across all page templates</span><span class="ru">Исправить структуру H1 во всех шаблонах страниц</span></div><div class="rdesc"><span class="en">One H1 per page. Section headings → H2. Card titles → H3. Single highest-impact SEO fix on the site.</span><span class="ru">Один H1 на страницу. Заголовки секций → H2. Заголовки карточек → H3. Это самое влиятельное SEO исправление на сайте.</span></div></div><span class="rtag">Dev: 1 day</span></div>
+
+    <div class="rmi"><span class="rn n1">3</span><div><div class="rtitle"><span class="en">Add meta descriptions to every page</span><span class="ru">Добавить meta description на каждую страницу</span></div><div class="rdesc"><span class="en">140–160 chars. Include keywords (marketing agency, GCC, UAE, Saudi Arabia, PR) + value prop. Immediate CTR boost in search results.</span><span class="ru">140–160 символов. Включить ключевые слова (marketing agency, GCC, UAE, PR) + ценность. Немедленный рост CTR в поиске.</span></div></div><span class="rtag"><span class="en">Copy: 2 hrs · Dev: 30 min</span><span class="ru">Копирайтинг: 2 ч · Dev: 30 мин</span></span></div>
+
+    <div class="rmi"><span class="rn n1">4</span><div><div class="rtitle"><span class="en">Add Open Graph tags sitewide + create OG cover image</span><span class="ru">Добавить Open Graph теги по всему сайту + создать OG обложку</span></div><div class="rdesc"><span class="en">og:title, og:description, og:image (1200×630px), og:type, og:url. Twitter Card tags. Every shared link will look branded and professional.</span><span class="ru">og:title, og:description, og:image (1200×630px), og:type, og:url. Twitter Card теги. Каждый шер будет выглядеть брендированно и профессионально.</span></div></div><span class="rtag"><span class="en">Design: 1 hr · Dev: 2 hrs</span><span class="ru">Дизайн: 1 ч · Dev: 2 ч</span></span></div>
+
+    <div class="rmi"><span class="rn n1">5</span><div><div class="rtitle"><span class="en">Fix 6 broken links in hero slider (href="")</span><span class="ru">Починить 6 битых ссылок в слайдере героя (href="")</span></div><div class="rdesc"><span class="en">Map each hero card to its correct project URL. Critical UX fix — main homepage interaction currently does nothing.</span><span class="ru">Прописать каждой карточке правильный URL проекта. Критичный UX фикс — главное взаимодействие на главной сейчас не работает.</span></div></div><span class="rtag">Dev: 30 min</span></div>
+
+    <div class="rmi"><span class="rn n2">6</span><div><div class="rtitle"><span class="en">Add alt text to all images sitewide</span><span class="ru">Добавить alt текст всем картинкам на сайте</span></div><div class="rdesc"><span class="en">Client logos, project photos, service icons — all need descriptive alt. Homepage: 47 images. Projects: 31. Blog posts: 8 per post.</span><span class="ru">Логотипы клиентов, фото проектов, иконки услуг — всем нужен описательный alt. Главная: 47 картинок. Projects: 31. Посты блога: 8 на пост.</span></div></div><span class="rtag"><span class="en">Copy + Dev: 4 hrs</span><span class="ru">Копирайтинг + Dev: 4 ч</span></span></div>
+
+    <div class="rmi"><span class="rn n2">7</span><div><div class="rtitle"><span class="en">Add JSON-LD structured data</span><span class="ru">Добавить JSON-LD структурированные данные</span></div><div class="rdesc"><span class="en">Organization + WebSite on homepage. Article on blog posts. BreadcrumbList on project pages. Enables rich results in Google.</span><span class="ru">Organization + WebSite на главной. Article на постах блога. BreadcrumbList на страницах проектов. Включает расширенные сниппеты в Google.</span></div></div><span class="rtag">Dev: 4–6 hrs</span></div>
+
+    <div class="rmi"><span class="rn n2">8</span><div><div class="rtitle"><span class="en">Fix image dimensions — eliminate CLS</span><span class="ru">Исправить размеры картинок — устранить CLS</span></div><div class="rdesc"><span class="en">Add width/height to all 45 undimensioned images. Fixes Core Web Vitals CLS — a direct Google ranking factor.</span><span class="ru">Добавить width/height всем 45 картинкам без размеров. Исправляет Core Web Vitals CLS — прямой фактор ранжирования Google.</span></div></div><span class="rtag">Dev: 2–3 hrs</span></div>
+
+    <div class="rmi"><span class="rn n2">9</span><div><div class="rtitle"><span class="en">Fix navigation + rename "Cases base" → "Case Studies"</span><span class="ru">Исправить навигацию + переименовать "Cases base" → "Case Studies"</span></div><div class="rdesc"><span class="en">Sync header/footer/buttons. Fix "View all cases" URL. Add 301 redirect from /cases-base/.</span><span class="ru">Синхронизировать хедер/футер/кнопки. Исправить URL "View all cases". Добавить 301 редирект с /cases-base/.</span></div></div><span class="rtag">Dev: 2 hrs</span></div>
+
+    <div class="rmi"><span class="rn n3">10</span><div><div class="rtitle"><span class="en">Fix "Other articles" self-reference on blog</span><span class="ru">Исправить самоссылку в "Other articles" в блоге</span></div><div class="rdesc"><span class="en">Exclude current post ID from related posts query. One-line fix in CMS template.</span><span class="ru">Исключить current post ID из запроса похожих постов. Однострочный фикс в шаблоне CMS.</span></div></div><span class="rtag">Dev: 30 min</span></div>
+
+    <div class="rmi"><span class="rn n3">11</span><div><div class="rtitle"><span class="en">Remove TrustedSite badge or complete domain verification</span><span class="ru">Удалить TrustedSite badge или завершить верификацию домена</span></div><div class="rdesc"><span class="en">Eliminates 2 JS console errors + 2 failed network requests per pageload for every visitor.</span><span class="ru">Устраняет 2 JS ошибки консоли + 2 провальных сетевых запроса при каждой загрузке страницы у каждого посетителя.</span></div></div><span class="rtag">Dev: 15 min</span></div>
+
+    <div class="rmi"><span class="rn n4">12</span><div><div class="rtitle"><span class="en">Add blog author bios + publish dates + Article schema</span><span class="ru">Добавить биографии авторов + даты публикаций + Article schema</span></div><div class="rdesc"><span class="en">Builds E-E-A-T signals Google uses to rank content. Visible author + date + Article JSON-LD on all posts.</span><span class="ru">Создаёт E-E-A-T сигналы, которые Google использует для ранжирования контента. Видимый автор + дата + Article JSON-LD на всех постах.</span></div></div><span class="rtag"><span class="en">Copy + Dev: 1 day</span><span class="ru">Копирайтинг + Dev: 1 день</span></span></div>
+  </div>
+
+  <!-- WEEK PLAN -->
+  <h3 style="font-size:17px;font-weight:700;margin:40px 0 16px"><span class="en">3-week implementation plan</span><span class="ru">План реализации на 3 недели</span></h3>
+  <div class="wgrid">
+    <div class="wbox">
+      <div class="wbox-t" style="color:var(--red)"><span class="en">Week 1 — Critical</span><span class="ru">Неделя 1 — Критичное</span></div>
+      <div class="wbox-d">
+        <span class="en">Fix lazy load · H1 structure · Meta descriptions · Open Graph tags · Broken hero links</span>
+        <span class="ru">Починить lazy load · Структура H1 · Meta descriptions · Open Graph теги · Битые ссылки в герое</span>
+      </div>
+    </div>
+    <div class="wbox">
+      <div class="wbox-t" style="color:var(--orange)"><span class="en">Week 2 — High</span><span class="ru">Неделя 2 — Высокий приоритет</span></div>
+      <div class="wbox-d">
+        <span class="en">Alt text · Image dimensions (CLS) · JSON-LD schemas · Navigation fix · Blog self-link bug</span>
+        <span class="ru">Alt текст · Размеры картинок (CLS) · JSON-LD schemas · Исправление навигации · Баг самоссылки в блоге</span>
+      </div>
+    </div>
+    <div class="wbox">
+      <div class="wbox-t" style="color:var(--yellow)"><span class="en">Week 3 — Medium</span><span class="ru">Неделя 3 — Средний приоритет</span></div>
+      <div class="wbox-d">
+        <span class="en">Author bios · Article schema · Analytics events · Blog URL slug fixes · Title tag updates</span>
+        <span class="ru">Биографии авторов · Article schema · Аналитика событий · Исправления URL в блоге · Обновление title тегов</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CLOSING ══ -->
+<hr class="div">
+<div class="section fade-in" id="closing">
+  <div class="s-eye">07 — <span class="en">Summary</span><span class="ru">Резюме</span></div>
+  <h2 class="s-title"><span class="en">Where the site stands today</span><span class="ru">Где сайт находится сейчас</span></h2>
+
+  <p style="font-size:16px;color:var(--muted);line-height:1.8;max-width:700px;margin-bottom:16px">
+    <span class="en">encore-mena.com has a strong visual identity and compelling case study content — but it is nearly invisible to search engines. No meta descriptions, zero Open Graph tags, 38 H1 tags on the homepage, and almost every image lacks alt text. For a marketing agency whose positioning is built on digital visibility, this is the most important gap to close.</span>
+    <span class="ru">encore-mena.com имеет сильную визуальную идентичность и убедительный контент кейсов — но сайт практически невидим для поисковых систем. Нет meta description ни на одной странице, ноль Open Graph тегов, 38 H1 тегов на главной и почти все картинки без alt текста. Для маркетингового агентства, чьё позиционирование построено на digital-видимости — это самый важный разрыв, который нужно закрыть.</span>
+  </p>
+  <p style="font-size:16px;color:var(--muted);line-height:1.8;max-width:700px;margin-bottom:48px">
+    <span class="en">The good news: the majority of critical fixes are technical implementation tasks that take hours, not months. Fixing lazy load, H1 structure, adding meta descriptions, and implementing Open Graph tags would dramatically improve both search visibility and how the site presents when shared.</span>
+    <span class="ru">Хорошая новость: большинство критичных исправлений — это технические задачи, которые занимают часы, а не месяцы. Исправление lazy load, структуры H1, добавление meta descriptions и Open Graph тегов кардинально улучшат и видимость в поиске, и то, как сайт выглядит при расшариванях.</span>
+  </p>
+
+  <div class="fgrid">
+    <div class="fc"><div class="fclabel"><span class="en">Total issues</span><span class="ru">Всего проблем</span></div><div class="fcnum">22</div></div>
+    <div class="fc" style="border-color:#e8161b2a"><div class="fclabel" style="color:var(--red)"><span class="en">Critical</span><span class="ru">Критичных</span></div><div class="fcnum" style="color:var(--red)">9</div></div>
+    <div class="fc" style="border-color:#f9731628"><div class="fclabel" style="color:var(--orange)"><span class="en">High</span><span class="ru">Высоких</span></div><div class="fcnum" style="color:var(--orange)">8</div></div>
+    <div class="fc" style="border-color:#f5c51828"><div class="fclabel" style="color:var(--yellow)"><span class="en">Medium</span><span class="ru">Средних</span></div><div class="fcnum" style="color:var(--yellow)">5</div></div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:48px;color:var(--muted);font-size:12px;border-top:1px solid var(--border)">
+  encore-mena.com · <span class="en">SEO & UX Audit</span><span class="ru">SEO и UX аудит</span> · June 2026
+</div>
+
+<script>
+// ── Language switcher ──
+function setLang(lang) {
+  document.body.className = 'lang-' + lang;
+  document.documentElement.lang = lang;
+  document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+}
+
+// ── Nav scroll ──
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+
+// ── Fade-in on scroll ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ── Nav active state ──
+const sectionIds = ['top','overview','visual','seo','ux','mobile','roadmap','closing'];
+const navBtns = document.querySelectorAll('.top-nav-link');
+const secObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && e.intersectionRatio > 0.2) {
+      const idx = sectionIds.indexOf(e.target.id);
+      navBtns.forEach(b => b.classList.remove('active'));
+      if (idx > 0 && navBtns[idx - 1]) navBtns[idx - 1].classList.add('active');
+    }
+  });
+}, { threshold: 0.2 });
+sectionIds.forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
+</script>
+</body>
+</html>
